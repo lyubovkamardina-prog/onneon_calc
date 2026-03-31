@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OnNeon" />
+  <title>OnNeon — приложение</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <style>
+    :root{--line:#d9e2ee;--text:#203047;--muted:#6f8098;--cyan:#4fe9ff;--pink:#ff7ad9;--green:#109c6d;--red:#cc3f5b;--shadow:0 12px 32px rgba(66,97,135,.10)}
+    *{box-sizing:border-box} html,body{margin:0;padding:0;font:15px/1.45 Inter,system-ui,Arial,sans-serif;color:var(--text);background:radial-gradient(420px 220px at 10% 0%, rgba(79,233,255,.18), transparent 58%),radial-gradient(420px 220px at 90% 0%, rgba(255,122,217,.15), transparent 60%),linear-gradient(180deg,#fbfdff,#f2f5f9 70%)}
+    body{padding:18px}.app{max-width:1320px;margin:0 auto}.top,.panel{background:rgba(255,255,255,.90);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}.top{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.panel{padding:18px}.brand{display:flex;align-items:center;gap:14px}.logoBox{width:56px;height:56px;border-radius:18px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:800}h1{margin:0;font-size:28px;line-height:1}h2{margin:0 0 12px}
+    .logoNeon{color:#dfffff;text-shadow:0 0 4px rgba(255,255,255,.95),0 0 10px rgba(79,233,255,.95),0 0 20px rgba(79,233,255,.92),0 0 36px rgba(79,233,255,.82),0 0 60px rgba(79,233,255,.55);font-weight:900;letter-spacing:.02em}.sub{font-size:13px;color:var(--muted);margin-top:4px}
+    .tabs,.actions,.switches,.statusBar{display:flex;gap:10px;flex-wrap:wrap;align-items:center} button{border:none;border-radius:16px;padding:12px 16px;cursor:pointer;font:inherit;font-weight:800;min-height:46px}
+    .tab,.btn-secondary{background:#fff;border:1px solid var(--line);color:var(--text)} .tab.active,.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#fff;box-shadow:0 10px 22px rgba(126,159,209,.18)} .btn-danger{background:#fff1f4;border:1px solid #f2c8d2;color:#b4435a}
+    .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.grid2,.grid3{display:grid;gap:12px}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}
+    .sectionTitle{margin:16px 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#7b8ca7;font-weight:800}.field{display:flex;flex-direction:column;gap:6px}label{font-size:14px;font-weight:700}
+    input,select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff;color:var(--text);font:inherit} textarea{min-height:120px;white-space:pre-wrap;resize:vertical}
+    .toggle,.card,.miniCard,.calcItem{background:#fff;border:1px solid var(--line);border-radius:18px}.toggle{padding:10px 12px}.card,.miniCard,.calcItem{padding:12px}.neonRow{display:grid;grid-template-columns:1fr 140px auto;gap:10px;align-items:end;margin-bottom:10px}
+    .colorWrap{display:flex;align-items:center;gap:10px}.dot{width:14px;height:14px;border-radius:999px;border:1px solid rgba(0,0,0,.12);display:inline-block;flex:0 0 14px}.small{font-size:12px;color:var(--muted)} .v{font-size:22px;font-weight:900}
+    .calcSummary .line,.powerBox .item,.moneyGrid .item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}.calcSummary .line:last-child,.powerBox .item:last-child,.moneyGrid .item:last-child{border-bottom:none}
+    .greenText{color:var(--green);font-weight:800}.redText{color:var(--red);font-weight:800}.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}.ok{background:#eaf8f3;color:#108a64}.warn{background:#fff8e8;color:#9e6a00}.bad{background:#fff0f3;color:#bf3e58}.muted{background:#eef3f8;color:#667891}
+    table{width:100%;border-collapse:collapse} th,td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top} th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#7f8ea8}.right{text-align:right}
+    .row{display:grid;grid-template-columns:1.4fr .7fr .7fr .7fr auto;gap:8px;align-items:end}.rowSimple{display:grid;grid-template-columns:1.5fr .8fr .8fr auto;gap:8px;align-items:end}.name,.calcTitle{font-weight:800}.calcHead{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.calcMeta{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+    .warehouseTopActions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    @media (max-width:1100px){.grid{grid-template-columns:1fr}} @media (max-width:760px){body{padding:12px}.top{flex-direction:column;align-items:flex-start}.grid2,.grid3,.neonRow,.row,.rowSimple{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr}.actions{display:grid;grid-template-columns:1fr}.actions button,.warehouseTopActions button{width:100%}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="brand"><div class="logoBox">On</div><div><h1><span class="logoNeon">OnNeon</span></h1><div class="sub">Калькулятор + склад + архив расчётов</div></div></div></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="calc">Калькулятор</button>
+    <button class="tab" data-tab="archive">Архив расчётов</button>
+    <button class="tab" data-tab="work">В работе</button>
+    <button class="tab" data-tab="warehouse">Склад</button>
+  </div>
+
+  <div id="tab-calc" class="grid">
+    <div class="panel">
+      <h2>Расчёт вывески</h2>
+      <div class="sectionTitle">Неон</div><div id="neonList"></div>
+      <div class="actions"><button class="btn-secondary" id="addColorBtn" type="button">Добавить цвет</button><button class="btn-danger" id="resetCalcBtn" type="button">Сбросить расчёт</button></div>
+      <div class="small">К каждому цвету автоматически добавляется запас 10%.</div>
+      <div class="sectionTitle">Подложка и фрезеровка</div>
+      <div class="grid2"><div class="field"><label>Ширина, см</label><input id="widthCm" type="number" step="0.1"></div><div class="field"><label>Высота, см</label><input id="heightCm" type="number" step="0.1"></div></div>
+      <div class="grid2"><div class="field"><label>Метры фрезеровки</label><input id="millingM" type="number" step="0.1"></div><div class="field"><label>Количество элементов</label><input id="elements" type="number" step="1"></div></div>
+      <div class="sectionTitle">Крепление</div>
+      <div class="grid2"><div class="field"><label>Тип крепления</label><select id="mountType"><option value="Держатели">Держатели</option><option value="Подвесы">Подвесы</option></select></div><div class="field"><label>Стоимость крепления</label><input value="200 ₽" disabled></div></div>
+      <div class="sectionTitle">Блок питания</div>
+      <div class="switches"><label class="toggle"><input type="radio" name="psMode" value="auto" checked> Авто</label><label class="toggle"><input type="radio" name="psMode" value="manual"> Вручную</label><label class="toggle"><input id="isOutdoor" type="checkbox"> Уличный БП</label></div>
+      <div id="manualPsBlock" class="hidden" style="margin-top:12px"><div class="grid3"><div class="field"><label>Название БП</label><input id="psName" type="text"></div><div class="field"><label>Мощность БП</label><input id="psPower" type="text"></div><div class="field"><label>Цена БП</label><input id="psPrice" type="number" step="1"></div></div></div>
+      <div class="sectionTitle">Упаковка и герметизация</div>
+      <div class="grid2"><div class="field"><label>Упаковка</label><select id="packaging"><option value="190">Стандарт — 190 ₽</option><option value="250">Крупная — 250 ₽</option><option value="manual">Сложная — вручную</option></select></div><div class="field hidden" id="manualPackagingWrap"><label>Стоимость сложной упаковки</label><input id="manualPackaging" type="number" step="1"></div></div>
+      <div class="field"><label>Герметизация</label><select id="sealing"><option value="0">Нет</option><option value="700">Малая — 700 ₽</option><option value="1200">Средняя — 1200 ₽</option><option value="2000">Большая — 2000 ₽</option></select></div>
+      <div class="sectionTitle">Логистика</div>
+      <div class="grid2"><div class="field"><label>Доставка до меня</label><input id="deliveryToMe" type="number" step="1" value="0"></div><div class="field"><label>Доставка до клиента</label><input id="deliveryToClient" type="number" step="1" value="0"></div></div>
+      <div class="sectionTitle">Данные клиента</div>
+      <div class="grid2"><div class="field"><label>Имя клиента</label><input id="clientName" type="text"></div><div class="field"><label>Город</label><input id="clientCity" type="text"></div></div>
+      <div class="grid2"><div class="field"><label>Название проекта</label><input id="projectName" type="text"></div><div class="field"><label>Дедлайн</label><input id="deadline" type="text"></div></div>
+      <div class="field"><label>Комментарий</label><textarea id="commentText"></textarea></div>
+      <div class="actions" style="margin-top:14px"><button class="btn-secondary" id="calcBtn" type="button">Рассчитать</button><button class="btn-primary" id="shareBtn" type="button">Смета</button><button class="btn-secondary" id="copyBtn" type="button">КопиСмета</button><button class="btn-secondary" id="saveCalcBtn" type="button">Сохранить в архив</button></div>
+    </div>
+    <div class="panel">
+      <h2>Итоги и подсказки</h2>
+      <div class="calcSummary"><div class="line"><span>Итоговый метраж неона</span><b id="outNeonTotal">0 м</b></div><div class="line"><span>Себестоимость</span><b id="outCostBase">0 ₽</b></div><div class="line"><span>Работа</span><b id="outWork">0 ₽</b></div><div class="line"><span>Прибыль</span><b id="outProfit">0 ₽</b></div><div class="line"><span>Чистые</span><b id="outClean">0 ₽</b></div><div class="line"><span>Цена СБП</span><b id="outSbp" class="greenText">0 ₽</b></div><div class="line"><span>Цена для юр. лица</span><b id="outLegal">0 ₽</b></div></div>
+      <div class="sectionTitle">Питание</div>
+      <div class="card powerBox"><div class="item"><span>Характеристики</span><b>12V · 9 Вт/м · запас 35% · магистраль ≤ 2 м · 2×0.5 мм²</b></div><div class="item"><span>Нужная мощность</span><b id="powerNeed">0 W</b></div><div class="item"><span>Ток</span><b id="powerAmp">0 A</b></div><div class="item"><span>Рекомендуемый БП</span><b id="powerPs">—</b></div><div class="item"><span>Точки питания</span><b id="powerPoints">0</b></div><div class="item"><span>Комментарий</span><b id="powerComment">—</b></div></div>
+      <div class="sectionTitle">Нехватка материалов</div><div id="shortageBox" class="card small">Пока не рассчитано.</div>
+      <div class="sectionTitle">Расшифровка</div><table><thead><tr><th>Позиция</th><th class="right">Сумма</th></tr></thead><tbody id="breakdown"></tbody></table>
+      <div class="sectionTitle">Смета</div><textarea id="estimateText"></textarea>
+    </div>
+  </div>
+
+  <div id="tab-archive" class="grid hidden"><div class="panel"><h2>Архив расчётов</h2><div id="archiveList"></div></div><div class="panel"><h2>Выбранный расчёт</h2><div id="archiveDetail" class="small">Открой расчёт из списка.</div></div></div>
+  <div id="tab-work" class="grid hidden"><div class="panel"><h2>Расчёты в работе</h2><div id="workList"></div></div><div class="panel"><h2>Карточка заказа</h2><div id="workDetail" class="small">Открой заказ из списка.</div></div></div>
+
+  <div id="tab-warehouse" class="grid hidden">
+    <div class="panel">
+      <h2>Склад</h2>
+      <div class="warehouseTopActions">
+        <button class="btn-secondary" id="warehouseReloadBtn" type="button">Обновить склад</button>
+        <button class="btn-primary" id="warehouseSaveBtn" type="button">Сохранить склад</button>
+      </div>
+      <div class="small">Изменения на складе сохраняются по кнопке «Сохранить склад».</div>
+      <div class="grid2" style="margin:12px 0"><div class="miniCard"><div class="small">Позиций ниже минимума</div><div class="v" id="lowCount">0</div></div><div class="miniCard"><div class="small">Всего складских позиций</div><div class="v" id="itemCount">0</div></div></div>
+      <div class="sectionTitle">Неон</div><div id="neonItems"></div>
+      <div class="sectionTitle">Акрил</div><div id="acrylicItems"></div>
+      <div class="sectionTitle">Блоки питания</div><div id="psItems"></div>
+      <div class="sectionTitle">Провода</div><div id="wireItems"></div>
+      <div class="sectionTitle">Крепление</div><div id="mountItems"></div>
+    </div>
+    <div class="panel">
+      <h2>Контроль</h2>
+      <div class="sectionTitle">Ниже минимального остатка</div><div id="lowList"></div>
+      <div class="sectionTitle">Ручное поступление</div>
+      <div class="card"><div class="field"><label>Позиция</label><select id="receiptItem"></select></div><div class="grid2" style="margin-top:10px"><div class="field"><label>Количество</label><input id="receiptQty" type="number" step="0.1"></div><div class="field"><label>Закупочная цена</label><input id="receiptPrice" type="number" step="0.01"></div></div><div class="actions" style="margin-top:10px"><button class="btn-primary" id="receiptSave" type="button">Добавить</button></div></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
